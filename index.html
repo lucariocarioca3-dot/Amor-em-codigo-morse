@@ -1,180 +1,176 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Amor em Código Morse</title>
-    <link rel="stylesheet" href="styles.css">
-    <script src="Conversa.js" defer></script>
-    <script src="script.js" defer></script>
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#170e17">
+  <meta name="description" content="Uma comédia romântica interativa em que até um tanto faz precisa ser decifrado.">
+  <title>Amor em Código Morse</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="Conversa.js" defer></script>
+  <script src="script.js" defer></script>
 </head>
 <body>
-    <div id="welcome-screen" class="screen active">
-        <button id="welcome-start-btn">
-            <img src="https://uploads.onecompiler.io/43rztn6g5/43zwhvr4f/Bot%C3%A3o%20Start.png" alt="Iniciar Jogo">
-        </button>
+  <main id="welcome-screen" class="screen active" aria-labelledby="game-title">
+    <div class="wrap cover-wrap">
+      <header class="station"><span><i class="on-air"></i> Rádio Coração</span><span class="station-code" title="A M O R em Morse">.- / -- / --- / .-.</span></header>
+      <div class="cover">
+        <section class="cover-copy">
+          <p class="kicker">Uma comédia romântica interativa</p>
+          <h1 id="game-title">Amor em<br><em>Código Morse</em></h1>
+          <p class="intro-copy">Entre um “tanto faz” e um silêncio comprido, todo sinal conta.</p>
+          <button id="welcome-start-btn" class="button primary"><span>Iniciar jogo</span><span aria-hidden="true">▶</span></button>
+        </section>
+        <figure class="cover-figure">
+          <div class="cover-art"></div>
+          <figcaption><span>Fig. 01</span><span>Uma noite que parecia simples.</span></figcaption>
+        </figure>
+      </div>
     </div>
-    <div id="setup-screen" class="screen">
+  </main>
+
+  <section id="setup-screen" class="screen paper-screen" aria-labelledby="setup-title">
+    <div class="wrap paper-wrap">
+      <header class="station"><span><i class="on-air"></i> Rádio Coração</span><span>Caderno · 01</span></header>
+      <div class="desk">
+        <aside class="radio-set" aria-hidden="true"><div class="radio-display"><i></i> FM 014</div><div class="radio-grille"></div><div class="radio-knob"></div></aside>
         <div class="caderno-container">
-            <h2>Quem é você?</h2>
-            <input type="text" id="player-name" placeholder="Digite seu nome">
-            <select id="player-gender">
-                <option value="masculino">Masculino</option>
-                <option value="feminino">Feminino</option>
-            </select>
-            <button class="setup-continue-btn2" id="setup-continue-btn">Continuar</button>
+          <p class="kicker">Ficha de entrada</p>
+          <h2 id="setup-title">Quem é você?</h2>
+          <label for="player-name">Seu nome</label>
+          <input type="text" id="player-name" placeholder="Digite seu nome" autocomplete="given-name">
+          <label for="player-gender">Como quer jogar?</label>
+          <select id="player-gender">
+            <option value="masculino">Masculino</option><option value="feminino">Feminino</option>
+          </select>
+          <button class="button ink setup-continue-btn2" id="setup-continue-btn">Continuar <span aria-hidden="true">→</span></button>
         </div>
-        <div class="radio-speech-bubble">
-            <p>Este é o texto da notificação!</p>
-        </div>
+        <div class="radio-speech-bubble" role="status" aria-live="polite"><b>NO AR</b><p></p></div>
+      </div>
     </div>
-   
-    <!--Tela de edificuldade-->
-    <div id="difficulty-screen" class="screen">
+  </section>
+
+  <section id="difficulty-screen" class="screen paper-screen" aria-labelledby="difficulty-title">
+    <div class="wrap paper-wrap">
+      <header class="station"><span><i class="on-air"></i> Rádio Coração</span><span>Caderno · 02</span></header>
+      <div class="desk">
+        <aside class="radio-set" aria-hidden="true"><div class="radio-display"><i></i> FM 014</div><div class="radio-grille"></div><div class="radio-knob"></div></aside>
         <div class="caderno-container">
-            <h2>Selecione a dificuldade:</h2><br>
-            <button class="difficulty-btn" data-difficulty="facil">
-                <img src="https://uploads.onecompiler.io/43rztn6g5/442dggdnu/F%C3%A1cil.png" alt="Fácil">
-            </button>
-            <button class="difficulty-btn" data-difficulty="dificil">
-                <img src="https://uploads.onecompiler.io/43rztn6g5/442dggdnu/Dif%C3%ADcil.png" alt="Difícil">
-            </button>
-            <button class="difficulty-btn" data-difficulty="impossivel">
-                <img src="https://uploads.onecompiler.io/43rztn6g5/442dggdnu/Imposs%C3%ADvel.png" alt="Impossível">
-            </button>
+          <p class="kicker">Ajuste a sintonia</p>
+          <h2 id="difficulty-title">Escolha a dificuldade</h2>
+          <div class="difficulty-list">
+            <button class="difficulty-btn" data-difficulty="facil"><span aria-hidden="true">01 ·</span> Fácil <span aria-hidden="true">↗</span></button>
+            <button class="difficulty-btn" data-difficulty="dificil"><span aria-hidden="true">02 ·</span> Difícil <span aria-hidden="true">↗</span></button>
+            <button class="difficulty-btn" data-difficulty="impossivel"><span aria-hidden="true">03 ·</span> Impossível <span aria-hidden="true">↗</span></button>
+          </div>
         </div>
-        <div class="radio-speech-bubble">
-            <p>Este é o texto da notificação!</p>
-        </div>
+        <div class="radio-speech-bubble" role="status" aria-live="polite"><b>NO AR</b><p></p></div>
+      </div>
     </div>
-   
-    <!--Tela de selecionar cenário-->
-    <div id="scenario-screen" class="screen">
-        <div class="top-bar">
-            <button id="scenario-menu-btn" class="icon-btn">&lt;</button>
-            <div class="top-bar-right">
-                <button id="scenario-shop-btn" class="icon-btn">🛒</button>
-                <div id="scenario-wallet">
-                    <span>503.93</span>
-                    <span id="wallet-icon">💵</span>
-                </div>
-                <button id="scenario-settings-btn" class="icon-btn">⚙️</button>
-            </div>
+  </section>
+
+  <section id="scenario-screen" class="screen" aria-labelledby="scenario-title">
+    <div class="wrap chapters">
+      <header class="station top-bar"><button id="scenario-menu-btn" class="icon-btn" aria-label="Voltar ao menu" title="Voltar ao menu">←</button><span><i class="on-air"></i> Rádio Coração</span>
+        <div class="top-bar-right">
+          <div id="scenario-wallet" class="counter" aria-label="Saldo do cenário"><span>503.93</span><span id="wallet-icon" aria-hidden="true">◈</span></div>
+          <button id="scenario-shop-btn" class="icon-btn" aria-label="Loja" title="Loja">▤</button>
+          <button id="scenario-settings-btn" class="icon-btn" aria-label="Configurações" title="Configurações">⚙︎</button>
         </div>
-        <h2>ESCOLHA UM CENÁRIO:</h2>
-        <div id="scenario-selection-area">
-            <button id="prev-scenario-btn" class="arrow-btn">&lt;&lt;</button>
-            <div id="scenario-cards-container">
-            </div>
-            <button id="next-scenario-btn" class="arrow-btn">&gt;&gt;</button>
-        </div>
+      </header>
+      <div class="section-intro">
+        <p class="kicker">Índice de episódios</p>
+        <h2 id="scenario-title">Escolha um cenário</h2>
+        <p>Quatro situações. Nem toda mensagem vem com legenda.</p>
+      </div>
+      <div id="scenario-selection-area">
+        <button id="prev-scenario-btn" class="arrow-btn icon-btn" aria-label="Cenários anteriores">‹</button>
+        <div id="scenario-cards-container"></div>
+        <button id="next-scenario-btn" class="arrow-btn icon-btn" aria-label="Próximos cenários">›</button>
+      </div>
+      <div class="radio-speech-bubble" role="status" aria-live="polite"><b>NO AR</b><p></p></div>
     </div>
+  </section>
 
-    <div id="settings-screen" class="screen">
-        <h2>CONFIGURAÇÕES</h2>
-        <div class="settings-option">
-            <h3>Volume da Música</h3>
-            <input type="range" id="music-volume" min="0" max="100" value="50">
-        </div>
-        <div class="settings-option">
-            <h3>Volume dos Efeitos</h3>
-            <input type="range" id="effects-volume" min="0" max="100" value="75">
-        </div>
-        <button id="close-settings-btn">Voltar ao Jogo</button>
+  <section id="settings-screen" class="screen paper-screen" aria-labelledby="settings-title">
+    <div class="wrap utility-wrap">
+      <header class="station"><span><i class="on-air"></i> Rádio Coração</span><span>Painel de áudio</span></header>
+      <div class="caderno-container utility">
+        <p class="kicker">Ajuste a sintonia</p><h2 id="settings-title">Configurações</h2>
+        <div class="settings-option"><label for="music-volume">Volume da música</label><input type="range" id="music-volume" min="0" max="100" value="50" disabled></div>
+        <div class="settings-option"><label for="effects-volume">Volume dos efeitos</label><input type="range" id="effects-volume" min="0" max="100" value="75" disabled></div>
+        <p class="prototype-note">Ajustes de áudio ainda não disponíveis nesta versão.</p>
+        <button class="button ink" id="close-settings-btn">Voltar</button>
+      </div>
     </div>
-   
-    <!--Tela de gameplay-->
-    <div id="game-screen" class="screen">
-        <div id="game-stats-bar">
-            <div id="game-lives">
-                <span class="heart-icon full">❤️</span>
-                <span class="heart-icon full">❤️</span>
-                <span class="heart-icon full">❤️</span>
-            </div>
-            <div class="game-stats-right">
-                <button id="game-inventory-btn" class="icon-btn">📖</button>
-                <div id="game-wallet">
-                    <span>503.93</span>
-                    <span id="game-wallet-icon">💵</span>
-                </div>
-                <button id="game-settings-btn" class="icon-btn">⚙️</button>
-            </div>
-        </div>
-       
-        <div id="dialogue-layer" class="game-layer active">
+  </section>
 
-        <div class="dialogue-sprite" id="dialogue-sprite-left" style="display: none;">
-            </div>
-        <div class="dialogue-sprite" id="dialogue-sprite-right" style="display: none;">
-            </div>
-
-        <div id="dialogue-box">
-            <p id="dialogue-text">O diálogo aparecerá aqui...</p>
-            </div>
-           
-            <button id="dialogue-advance-btn"> Avançar ▶ </button>
-
+  <section id="game-screen" class="screen" aria-label="Episódio em curso">
+    <div id="game-stats-bar" class="station hud">
+      <span id="game-episode" class="hud-episode">No ar</span>
+      <div id="game-lives" aria-label="Vidas"></div>
+      <div class="game-stats-right">
+        <button id="game-inventory-btn" class="icon-btn" aria-label="Inventário ainda indisponível" title="Inventário ainda indisponível" disabled>▤</button>
+        <div id="game-wallet" class="counter" aria-label="Saldo"><span>503.93</span><span id="game-wallet-icon" aria-hidden="true">◈</span></div>
+        <button id="game-settings-btn" class="icon-btn" aria-label="Configurações" title="Configurações">⚙︎</button>
+      </div>
     </div>
-   
-        <div id="question-layer" class="game-layer">
-            <div id="question-box-main">
-                <div id="question-left-panel">
-                    <p id="question-text">Inserir um pouquinho de texto...</p>
-                    <div id="symbol-options-grid">
-                        <button class="symbol-btn" data-choice="0">⚫</button>
-                        <button class="symbol-btn" data-choice="1">▲</button>
-                        <button class="symbol-btn" data-choice="2">✶</button>
-                        <button class="symbol-btn" data-choice="3">♦</button>
-                    </div>
-                </div>
-                <div id="question-right-panel">
-                    <div id="question-sprite"></div>
-                    <div id="emotion-bar-container">
-                        <div id="emotion-bar-fill"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <div id="dialogue-layer" class="game-layer active">
+      <div class="dialogue-sprite" id="dialogue-sprite-left" aria-hidden="true"></div>
+      <div class="dialogue-sprite" id="dialogue-sprite-right" aria-hidden="true"></div>
+      <div id="dialogue-box">
+        <span id="dialogue-speaker" class="kicker">Rádio Coração</span>
+        <p id="dialogue-text" aria-live="polite"></p>
+        <button id="dialogue-advance-btn" class="button primary">Avançar <span aria-hidden="true">→</span></button>
+      </div>
     </div>
-    <div id="shop-screen" class="screen">
-        <h2>Loja de Conveniência do Relacionamento</h2>
-        <div class="shop-item">
-            <div class="item-placeholder">🍫</div>
-            <h3>Caixa de Bombons (R$ 20)</h3>
-            <p>Recupera uma vida (coração).</p>
-            <button class="buy-btn" data-item="bombons">Comprar</button>
+    <div id="question-layer" class="game-layer">
+      <div id="question-box-main">
+        <div id="question-left-panel">
+          <span class="kicker">Interprete o sinal</span>
+          <p id="question-text"></p>
+          <div id="symbol-options-grid">
+            <button class="symbol-btn" data-choice="0"></button>
+            <button class="symbol-btn" data-choice="1"></button>
+            <button class="symbol-btn" data-choice="2"></button>
+            <button class="symbol-btn" data-choice="3"></button>
+          </div>
         </div>
-        <div class="shop-item">
-            <div class="item-placeholder">📖</div>
-            <h3>Manual de Sobrevivência (R$ 30)</h3>
-            <p>Libera uma dica para a próxima pergunta. Lembre-se: "Você sempre está errado".</p>
-            <button class="buy-btn" data-item="manual">Comprar</button>
+        <div id="question-right-panel">
+          <div id="question-sprite" aria-hidden="true"></div>
+          <div id="emotion-bar-container" role="meter" aria-label="Medidor de humor" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div id="emotion-bar-fill"></div></div>
         </div>
-        <div class="shop-item">
-            <div class="item-placeholder">🧭</div>
-            <h3>GPS Emocional (R$ 15)</h3>
-            <p>Aumenta um pouco o tempo de resposta na próxima fase.</p>
-            <button class="buy-btn" data-item="gps">Comprar</button>
-        </div>
-        <button id="close-shop-btn">Voltar ao Jogo</button>
+      </div>
     </div>
-    <div id="ad-screen" class="screen">
-        <h2>Suas vidas acabaram!</h2>
-        <p>Assista a um "anúncio" para ganhar mais uma vida.</p>
-        <div id="ad-content">
-            <p>Anúncio de afiliado ou de patrocinador apareceria aqui!</p>
-            <p>Imagine aqui um produto incrível!</p>
+  </section>
+
+  <section id="shop-screen" class="screen paper-screen" aria-labelledby="shop-title">
+    <div class="wrap utility-wrap">
+      <header class="station"><span><i class="on-air"></i> Rádio Coração</span><span>Conveniência</span></header>
+      <div class="caderno-container utility shop">
+        <p class="kicker">Para emergências sentimentais</p><h2 id="shop-title">Loja de conveniência do relacionamento</h2>
+        <div class="shop-grid">
+          <article class="shop-item"><span class="item-placeholder" aria-hidden="true">🍫</span><h3>Caixa de bombons</h3><p>Recupera um coração.</p><small>R$ 20</small><button class="buy-btn" data-item="bombons" disabled>Indisponível</button></article>
+          <article class="shop-item"><span class="item-placeholder" aria-hidden="true">📖</span><h3>Manual de sobrevivência</h3><p>Uma dica para a próxima pergunta.</p><small>R$ 30</small><button class="buy-btn" data-item="manual" disabled>Indisponível</button></article>
+          <article class="shop-item"><span class="item-placeholder" aria-hidden="true">🧭</span><h3>GPS emocional</h3><p>Mais tempo para responder na próxima fase.</p><small>R$ 15</small><button class="buy-btn" data-item="gps" disabled>Indisponível</button></article>
         </div>
-        <button id="watch-ad-btn">Assistir (5s)</button>
+        <button class="button ink" id="close-shop-btn">Voltar</button>
+      </div>
     </div>
-   
+  </section>
 
-<!-- Camada preta da transição -->
-<div id="transition-overlay"></div>
+  <section id="ad-screen" class="screen paper-screen" aria-labelledby="ad-title">
+    <div class="wrap utility-wrap">
+      <header class="station"><span><i class="on-air"></i> Rádio Coração</span><span>Intervalo</span></header>
+      <div class="caderno-container utility">
+        <p class="kicker">Sinal interrompido</p><h2 id="ad-title">Suas vidas acabaram!</h2>
+        <p id="ad-content">Intervalo em desenvolvimento.</p>
+        <button id="watch-ad-btn" class="button ink" disabled>Indisponível</button>
+      </div>
+    </div>
+  </section>
 
-<!-- Balão do apresentador -->
-<div id="presenter-bubble"><p></p></div>
-
+  <div id="transition-overlay" aria-hidden="true"></div>
+  <div id="presenter-bubble"><span class="kicker"><i class="on-air"></i> Rádio Coração · Neste episódio</span><p></p></div>
 </body>
 </html>

@@ -98,9 +98,45 @@ document.addEventListener('DOMContentLoaded', () => {
          const activeScreen = document.querySelector('.screen.active'); if (!activeScreen) return; const activeBubble = activeScreen.querySelector('.radio-speech-bubble'); if (!activeBubble) { console.warn("Balão de rádio não encontrado:", activeScreen.id); console.log("RADIO:", message); return; } const textElement = activeBubble.querySelector('p'); if (!textElement) return; if (radioNotificationTimer) { clearTimeout(radioNotificationTimer); } textElement.textContent = message; activeBubble.classList.add('visible'); speakText(message); radioNotificationTimer = setTimeout(() => { activeBubble.classList.remove('visible'); radioNotificationTimer = null; }, 4000);
     }
 
-    // Função createScenarioCardElement (com imagem de fundo)
+    // Art and labels are presentation only. Conversa.js remains the source of every event.
+    const sceneArt = {
+        casa: { file: 'casa.webp', id: '01', title: 'Casa', note: 'Só escolher um filme, não é?' },
+        provador: { file: 'provador.webp', id: '02', title: 'Provador', note: 'A famosa “olhadinha rápida”.' },
+        carro: { file: 'carro.webp', id: '03', title: 'Carro', note: 'O silêncio na volta do jantar.' },
+        encontro: { file: 'encontro.webp', id: '04', title: 'Encontro', note: 'Cena em desenvolvimento.' }
+    };
+    const episodeTag = document.getElementById('game-episode');
+    const speakerTag = document.getElementById('dialogue-speaker');
+
     function createScenarioCardElement(scenarioKey) {
-        const card = document.createElement('div'); card.classList.add('scenario-card'); card.dataset.scenario = scenarioKey; const displayName = scenarioKey.replace('_', ' ').toUpperCase(); const imageDiv = document.createElement('div'); imageDiv.classList.add('scenario-image'); const bgImage = gameData[scenarioKey]?.backgroundImage?.match(/url\(['"]?(.*?)['"]?\)/); if (bgImage && bgImage[1]) { imageDiv.style.backgroundImage = `url(${bgImage[1]})`; imageDiv.style.backgroundSize = 'cover'; imageDiv.style.backgroundPosition = 'center'; } else { imageDiv.style.backgroundColor = '#552B1B'; } const title = document.createElement('h3'); title.textContent = displayName; card.appendChild(imageDiv); card.appendChild(title); card.addEventListener('click', () => handleScenarioCardClick(scenarioKey)); return card;
+        const scene = sceneArt[scenarioKey];
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'scenario-card';
+        card.dataset.scenario = scenarioKey;
+
+        const image = document.createElement('span');
+        image.className = 'scenario-image';
+        image.setAttribute('aria-hidden', 'true');
+        const cover = scene ? 'url("./assets/' + scene.file + '")' : gameData[scenarioKey]?.backgroundImage;
+        if (cover) image.style.backgroundImage = cover;
+        image.style.backgroundPosition = 'center';
+        image.style.backgroundSize = 'cover';
+
+        const copy = document.createElement('span');
+        copy.className = 'card-copy';
+        const tag = document.createElement('span');
+        tag.className = 'kicker';
+        tag.textContent = scene ? 'Episódio ' + scene.id : 'Episódio';
+        const title = document.createElement('strong');
+        title.className = 'card-title';
+        title.textContent = scene?.title || scenarioKey.replaceAll('_', ' ');
+        const note = document.createElement('span');
+        note.textContent = scene?.note || '';
+        copy.append(tag, title, note);
+        card.append(image, copy);
+        card.addEventListener('click', () => handleScenarioCardClick(scenarioKey));
+        return card;
     }
 
     function handleScenarioCardClick(scenarioName) {
@@ -113,7 +149,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Função startGame (com transição e apresentador)
     function startGame(scenarioName) {
-        console.log("Iniciando cenário:", scenarioName); if (!transitionOverlay || !presenterBubble || !gameScreen) { return; } const presenterText = presenterBubble.querySelector('p'); if (!presenterText) { return; } const scenarioData = gameData[scenarioName]; if (!scenarioData) { showRadioNotification("Erro: Cenário não pode ser carregado."); return; } const contextLines = scenarioData.contextText; const hasContext = Array.isArray(contextLines) && contextLines.length > 0; const delayBetweenLines = 4000; const finalDelayBeforeGame = 3000; let totalIntroDuration = 0; transitionOverlay.classList.add('active'); console.log("Fade para preto."); setTimeout(() => { gameState.currentScenario = scenarioName; gameState.currentEventIndex = 0; if (scenarioData.backgroundImage) gameScreen.style.backgroundImage = scenarioData.backgroundImage; else gameScreen.style.backgroundImage = ''; if (dialogueLayer) dialogueLayer.style.display = 'none'; if (questionLayer) questionLayer.style.display = 'none'; if (gameStatsBar) gameStatsBar.style.display = 'none'; showScreen('game-screen'); }, 800); setTimeout(() => { transitionOverlay.classList.remove('active'); if (hasContext) { presenterText.textContent = contextLines[0]; presenterBubble.classList.add('visible'); contextLines.forEach((line, index) => { if (index > 0) { setTimeout(() => { presenterText.textContent = line; }, index * delayBetweenLines); } }); totalIntroDuration = (contextLines.length - 1) * delayBetweenLines + finalDelayBeforeGame; } else { presenterText.textContent = "Iniciando..."; presenterBubble.classList.add('visible'); totalIntroDuration = finalDelayBeforeGame; } setTimeout(() => { if(presenterBubble) presenterBubble.classList.remove('visible'); if (gameStatsBar) gameStatsBar.style.display = ''; if (dialogueLayer) dialogueLayer.style.display = ''; if (questionLayer) questionLayer.style.display = ''; switchGameLayer('dialogue-layer'); loadNextEvent(); }, totalIntroDuration); }, 1600);
+        console.log("Iniciando cenário:", scenarioName); if (!transitionOverlay || !presenterBubble || !gameScreen) { return; } const presenterText = presenterBubble.querySelector('p'); if (!presenterText) { return; } const scenarioData = gameData[scenarioName]; if (!scenarioData) { showRadioNotification("Erro: Cenário não pode ser carregado."); return; } const contextLines = scenarioData.contextText; const hasContext = Array.isArray(contextLines) && contextLines.length > 0; const delayBetweenLines = 4000; const finalDelayBeforeGame = 3000; let totalIntroDuration = 0; transitionOverlay.classList.add('active'); console.log("Fade para preto."); setTimeout(() => { gameState.currentScenario = scenarioName; gameState.currentEventIndex = 0; const art = sceneArt[scenarioName]; gameScreen.style.backgroundImage = art ? 'url("./assets/' + art.file + '")' : (scenarioData.backgroundImage || ''); if (episodeTag) episodeTag.textContent = art ? art.id + ' / ' + art.title : scenarioName; if (dialogueLayer) dialogueLayer.style.display = 'none'; if (questionLayer) questionLayer.style.display = 'none'; if (gameStatsBar) gameStatsBar.style.display = 'none'; showScreen('game-screen'); }, 800); setTimeout(() => { transitionOverlay.classList.remove('active'); if (hasContext) { setLine(presenterText, contextLines[0]); presenterBubble.classList.add('visible'); contextLines.forEach((line, index) => { if (index > 0) { setTimeout(() => { setLine(presenterText, line); }, index * delayBetweenLines); } }); totalIntroDuration = (contextLines.length - 1) * delayBetweenLines + finalDelayBeforeGame; } else { presenterText.textContent = "Iniciando..."; presenterBubble.classList.add('visible'); totalIntroDuration = finalDelayBeforeGame; } setTimeout(() => { if(presenterBubble) presenterBubble.classList.remove('visible'); if (gameStatsBar) gameStatsBar.style.display = ''; if (dialogueLayer) dialogueLayer.style.display = ''; if (questionLayer) questionLayer.style.display = ''; switchGameLayer('dialogue-layer'); loadNextEvent(); }, totalIntroDuration); }, 1600);
     }
 
     function loadNextEvent() {
@@ -121,12 +157,25 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 
+    // Treat the script's single asterisks as emphasis, never as HTML.
+    function setLine(element, value) {
+        element.replaceChildren(...String(value).split(/(\*[^*\n]+\*)/g).map((piece, i) => {
+            if (i % 2 === 0) return document.createTextNode(piece);
+            const emphasis = document.createElement('em');
+            emphasis.textContent = piece.slice(1, -1);
+            return emphasis;
+        }));
+    }
+
     // === showDialogue ATUALIZADA para Novo Layout ===
     function showDialogue(eventData) {
         switchGameLayer('dialogue-layer');
         if (!dialogueText || !dialogueSpriteLeft || !dialogueSpriteRight) { console.error("showDialogue: Elementos não encontrados!"); return; }
         if (!eventData || typeof eventData.speaker === 'undefined') { console.error("showDialogue: eventData inválido!", eventData); dialogueText.textContent = "Erro!"; dialogueSpriteLeft.classList.remove('visible'); dialogueSpriteRight.classList.remove('visible'); return; }
-        dialogueText.textContent = eventData.text || "";
+        setLine(dialogueText, eventData.text || "");
+        if (speakerTag) speakerTag.textContent = eventData.speaker === 'player'
+            ? (gameState.name || 'Você')
+            : (eventData.speaker === 'npc' ? 'Sua companhia' : 'Rádio Coração');
         if (eventData.speaker === 'player') {
             dialogueSpriteLeft.classList.add('visible');
             dialogueSpriteRight.classList.remove('visible');
@@ -149,7 +198,7 @@ function showQuestion(eventData) {
         return;
     }
     switchGameLayer('question-layer');
-    questionText.textContent = eventData.text || "Erro: Texto não encontrado.";
+    setLine(questionText, eventData.text || "Erro: Texto não encontrado.");
     const options = eventData.options;
     if (!Array.isArray(options)) {
         console.error("showQuestion: options não é array:", eventData);
@@ -170,7 +219,11 @@ function showQuestion(eventData) {
     symbolBtns.forEach((button, index) => {
         if (index < options.length) {
             const optionText = options[index];
-            button.textContent = optionText;
+            setLine(button, optionText);
+            const label = document.createElement("span");
+            label.append(...button.childNodes);
+            button.append(label);
+            button.dataset.letter = String.fromCharCode(65 + index);
             const clickHandler = () => { handleAnswer(index); };
             button.addEventListener('click', clickHandler);
             button._clickHandler = clickHandler;
@@ -209,6 +262,7 @@ function showQuestion(eventData) {
 
     // Função updateUI (com verificações)
     function updateUI() {
+         if (emotionBarContainer) emotionBarContainer.setAttribute("aria-valuenow", String(gameState.happiness));
          if (emotionBarFill) { const happinessPercentage = gameState.happiness + "%"; emotionBarFill.style.height = happinessPercentage; if (gameState.happiness > 70) emotionBarFill.style.backgroundColor = '#2ed573'; else if (gameState.happiness > 40) emotionBarFill.style.backgroundColor = '#f7e302'; else if (gameState.happiness > 15) emotionBarFill.style.backgroundColor = '#ffa502'; else emotionBarFill.style.backgroundColor = '#ff4757'; }
          if (gameLives) { gameLives.innerHTML = ''; for (let i = 0; i < gameState.lives; i++) { const heart = document.createElement('span'); heart.classList.add('heart-icon', 'full'); heart.textContent = '❤️'; gameLives.appendChild(heart); } for (let i = gameState.lives; i < 5; i++) { const heart = document.createElement('span'); heart.classList.add('heart-icon', 'empty'); heart.textContent = '🖤'; gameLives.appendChild(heart); } }
          if (gameWallet) { const moneySpan = gameWallet.querySelector('span:first-of-type'); if (moneySpan) { moneySpan.textContent = gameState.money.toFixed(2); } }
@@ -252,7 +306,19 @@ function showQuestion(eventData) {
     }
     // === FIM Listener de Diálogo ===
 
-    if (closeShopBtn) closeShopBtn.addEventListener('click', () => showScreen('game-screen'));
+    // Existing auxiliary panels now open and return to their caller.
+    // The prototype's transactions, sounds, inventory and advertising stay unimplemented.
+    let settingsReturn = 'scenario-screen';
+    document.getElementById('scenario-menu-btn')?.addEventListener('click', () => showScreen('welcome-screen'));
+    document.getElementById('scenario-shop-btn')?.addEventListener('click', () => showScreen('shop-screen'));
+    for (const from of ['scenario', 'game']) {
+        document.getElementById(from + '-settings-btn')?.addEventListener('click', () => {
+            settingsReturn = from + '-screen';
+            showScreen('settings-screen');
+        });
+    }
+    document.getElementById('close-settings-btn')?.addEventListener('click', () => showScreen(settingsReturn));
+    if (closeShopBtn) closeShopBtn.addEventListener('click', () => showScreen('scenario-screen'));
     else console.error("closeShopBtn não encontrado!");
     if (buyBtns.length > 0) { buyBtns.forEach(btn => { btn.addEventListener('click', (e) => { console.log("Comprar:", e.currentTarget.dataset.item); }); }); }
     else { console.warn("Nenhum buy-btn encontrado!"); }
